@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From thwyy~</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts hỗ trợ Pixel & Tiếng Việt mượt mà -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-pastel: #EBF5FF;
+            --bg-gradient-center: #FFFFFF;
+            --navy-primary: #1E3A8A;
+            --blue-mid: #3B82F6;
+            --blue-light: #93C5FD;
+            --blue-pale: #DBEAFE;
+        }
+
+        body {
+            background: radial-gradient(circle at center, #F8FBFF 0%, #EBF5FF 65%, #DBEAFE 100%);
+            color: var(--navy-primary);
+            font-family: 'Space Mono', monospace;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-pixel-en {
+            font-family: 'Silkscreen', cursive;
+        }
+
+        .font-pixel-vi {
+            font-family: 'VT323', monospace;
+        }
+
+        /* Hiệu ứng chuyển màn hình mượt mà */
+        .screen {
+            display: none;
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Hiệu ứng lơ lửng cho icon pixel */
+        @keyframes floatPixel {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .animate-float {
+            animation: floatPixel 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseSparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(0.85); }
+        }
+
+        .animate-sparkle {
+            animation: pulseSparkle 1.8s ease-in-out infinite;
+        }
+
+        /* Nút bấm phong cách retro pill giống ảnh mẫu */
+        .btn-navy {
+            background-color: var(--navy-primary);
+            color: #FFFFFF;
+            border: 2px solid var(--navy-primary);
+            border-radius: 9999px;
+            box-shadow: 0 4px 0 #172554;
+            transition: all 0.15s ease;
+        }
+
+        .btn-navy:hover {
+            background-color: #2548A8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #172554;
+        }
+
+        .btn-navy:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #172554;
+        }
+
+        .btn-outline {
+            background-color: #FFFFFF;
+            color: var(--navy-primary);
+            border: 2px solid var(--navy-primary);
+            border-radius: 9999px;
+            box-shadow: 0 3px 0 #BFDBFE;
+            transition: all 0.15s ease;
+        }
+
+        .btn-outline:hover {
+            background-color: #F0F7FF;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #93C5FD;
+        }
+
+        .btn-outline:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 #93C5FD;
+        }
+
+        /* Khung lá thư */
+        .letter-paper {
+            background-color: #FFFFFF;
+            border: 2.5px solid var(--navy-primary);
+            border-radius: 22px;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12), 0 6px 0 #BFDBFE;
+        }
+
+        /* Thanh cuộn tinh tế cho lá thư dài */
+        .letter-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: #EFF6FF;
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: #93C5FD;
+            border-radius: 10px;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb:hover {
+            background: #1E3A8A;
+        }
+
+        /* Trái tim bay nền */
+        @keyframes floatingHeart {
+            0% {
+                transform: translateY(0) scale(0.8);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(-120px) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            animation: floatingHeart 2.8s ease-out forwards;
+        }
+
+        /* Hiệu ứng bật popup lá thư */
+        @keyframes popupZoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.88) translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .animate-popup {
+            animation: popupZoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* SVG crisp edges cho pixel art */
+        svg.pixel-art {
+            shape-rendering: crispEdges;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center relative p-4 sm:p-6">
+
+    <!-- Thanh điều khiển góc trên (Bật/tắt âm thanh 8-bit) -->
+    <header class="w-full max-w-2xl flex justify-between items-center z-30 pt-1">
+        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-[#1E3A8A]/70">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] animate-ping"></span>
+            <span class="font-pixel-en text-[11px] sm:text-xs">FOR YOU.EXE</span>
+        </div>
+
+        <button id="soundToggle" onclick="toggleSound()" 
+                class="flex items-center gap-1.5 px-3 py-1.5 bg-white/90 hover:bg-white border-2 border-[#1E3A8A] rounded-full text-xs font-bold text-[#1E3A8A] shadow-sm transition cursor-pointer"
+                title="Bật/Tắt âm thanh retro">
+            <span id="soundIcon">🔊</span>
+            <span id="soundText" class="font-pixel-en text-[10px]">SFX: ON</span>
+        </button>
+    </header>
+
+    <!-- Vùng chứa chính các màn hình -->
+    <main class="w-full max-w-2xl flex-1 flex items-center justify-center my-auto py-4">
+
+        <!-- =========================================================
+             MÀN HÌNH 1: MỞ ĐẦU (Hành tinh xanh dương & trái tim)
+        ========================================================== -->
+        <section id="screen-1" class="screen active flex-col items-center text-center w-full max-w-md px-4">
+            <div class="relative mb-6 animate-float">
+                <svg class="pixel-art w-40 h-40 sm:w-48 sm:h-48 mx-auto drop-shadow-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="3" width="1" height="1" fill="#93C5FD" class="animate-sparkle"/>
+                    <rect x="3" y="4" width="3" height="1" fill="#93C5FD" class="animate-sparkle"/>
+                    <rect x="4" y="5" width="1" height="1" fill="#93C5FD" class="animate-sparkle"/>
+
+                    <rect x="19" y="17" width="1" height="1" fill="#60A5FA" class="animate-sparkle"/>
+                    <rect x="18" y="18" width="3" height="1" fill="#60A5FA" class="animate-sparkle"/>
+                    <rect x="19" y="19" width="1" height="1" fill="#60A5FA" class="animate-sparkle"/>
+
+                    <rect x="15" y="5" width="3" height="1" fill="#1E3A8A"/>
+                    <rect x="17" y="6" width="3" height="1" fill="#1E3A8A"/>
+                    <rect x="18" y="7" width="3" height="2" fill="#1E3A8A"/>
+                    <rect x="17" y="9" width="2" height="1" fill="#1E3A8A"/>
+
+                    <rect x="9" y="6" width="6" height="1" fill="#60A5FA"/>
+                    <rect x="7" y="7" width="10" height="1" fill="#93C5FD"/>
+                    <rect x="6" y="8" width="12" height="2" fill="#DBEAFE"/>
+                    <rect x="6" y="10" width="12" height="4" fill="#FFFFFF"/>
+                    <rect x="6" y="14" width="12" height="2" fill="#93C5FD"/>
+                    <rect x="7" y="16" width="10" height="1" fill="#60A5FA"/>
+                    <rect x="9" y="17" width="6" height="1" fill="#3B82F6"/>
+
+                    <rect x="8" y="8" width="2" height="2" fill="#FFFFFF"/>
+                    <rect x="7" y="10" width="1" height="2" fill="#FFFFFF"/>
+
+                    <rect x="4" y="14" width="2" height="1" fill="#1E3A8A"/>
+                    <rect x="3" y="15" width="3" height="2" fill="#1E3A8A"/>
+                    <rect x="4" y="17" width="4" height="1" fill="#1E3A8A"/>
+                    <rect x="6" y="16" width="4" height="1" fill="#2563EB"/>
+                    <rect x="9" y="15" width="4" height="1" fill="#2563EB"/>
+                    <rect x="12" y="13" width="4" height="1" fill="#2563EB"/>
+                    <rect x="15" y="11" width="3" height="1" fill="#1E3A8A"/>
+
+                    <rect x="12" y="9" width="2" height="1" fill="#1E3A8A"/>
+                    <rect x="15" y="9" width="2" height="1" fill="#1E3A8A"/>
+                    <rect x="11" y="10" width="1" height="2" fill="#1E3A8A"/>
+                    <rect x="14" y="10" width="1" height="1" fill="#1E3A8A"/>
+                    <rect x="17" y="10" width="1" height="2" fill="#1E3A8A"/>
+                    <rect x="12" y="12" width="1" height="1" fill="#1E3A8A"/>
+                    <rect x="16" y="12" width="1" height="1" fill="#1E3A8A"/>
+                    <rect x="13" y="13" width="1" height="1" fill="#1E3A8A"/>
+                    <rect x="15" y="13" width="1" height="1" fill="#1E3A8A"/>
+                    <rect x="14" y="14" width="1" height="1" fill="#1E3A8A"/>
+
+                    <rect x="12" y="10" width="2" height="2" fill="#3B82F6"/>
+                    <rect x="15" y="10" width="2" height="2" fill="#3B82F6"/>
+                    <rect x="14" y="11" width="1" height="2" fill="#3B82F6"/>
+                    <rect x="13" y="12" width="3" height="1" fill="#3B82F6"/>
+                    <rect x="14" y="13" width="1" height="1" fill="#3B82F6"/>
+                </svg>
+            </div>
+
+            <p class="text-sm sm:text-base leading-relaxed font-bold text-[#1E3A8A] mb-7 px-2">
+                Tui nhớ ông. Nên tui làm web này để tặng ông cho đỡ nhớ á hihi &lt;3
+            </p>
+
+            <button onclick="goToScreen(2)" class="btn-navy font-pixel-en text-sm sm:text-base px-10 py-3 tracking-wider cursor-pointer">
+                Start
+            </button>
+        </section>
+
+
+        <!-- =========================================================
+             MÀN HÌNH 2: HÒM THƯ (Có thư mới!)
+        ========================================================== -->
+        <section id="screen-2" class="screen flex-col items-center text-center w-full max-w-md px-4">
+            <div class="relative mb-7 animate-float">
+                <svg class="pixel-art w-40 h-40 sm:w-48 sm:h-48 mx-auto" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="15" width="3" height="6" fill="#1E3A8A"/>
+                    <rect x="11" y="15" width="1" height="6" fill="#3B82F6"/>
+
+                    <rect x="14" y="4" width="2" height="5" fill="#1E3A8A"/>
+                    <rect x="16" y="4" width="2" height="2" fill="#3B82F6"/>
+                    <rect x="15" y="4" width="1" height="2" fill="#FFFFFF"/>
+
+                    <rect x="7" y="7" width="8" height="1" fill="#1E3A8A"/>
+                    <rect x="6" y="8" width="10" height="1" fill="#1E3A8A"/>
+                    <rect x="5" y="9" width="12" height="6" fill="#1E3A8A"/>
+                    <rect x="6" y="15" width="11" height="1" fill="#1E3A8A"/>
+
+                    <rect x="7" y="8" width="6" height="1" fill="#3B82F6"/>
+                    <rect x="6" y="9" width="7" height="5" fill="#2563EB"/>
+                    <rect x="7" y="14" width="6" height="1" fill="#1D4ED8"/>
+
+                    <rect x="8" y="10" width="1" height="3" fill="#FFFFFF"/>
+                    <rect x="7" y="11" width="3" height="1" fill="#FFFFFF"/>
+
+                    <rect x="13" y="9" width="3" height="5" fill="#DBEAFE"/>
+                    <rect x="14" y="10" width="2" height="3" fill="#FFFFFF"/>
+                    <rect x="14" y="11" width="2" height="2" fill="#93C5FD"/>
+                    <rect x="15" y="11" width="1" height="1" fill="#1E3A8A"/>
+                </svg>
+            </div>
+
+            <p class="text-sm sm:text-base leading-relaxed font-bold text-[#1E3A8A] mb-7">
+                Ồ! Hình như ông có một bức thư mới nè!
+            </p>
+
+            <button onclick="goToScreen(3)" class="btn-outline font-pixel-en text-sm sm:text-base px-10 py-2.5 tracking-wider cursor-pointer">
+                Open
+            </button>
+        </section>
+
+
+        <!-- =========================================================
+             MÀN HÌNH 3: CHỌN QUÀ (Phong bì thư & Viên kim cương)
+        ========================================================== -->
+        <section id="screen-3" class="screen flex-col items-center text-center w-full max-w-lg px-2">
+            <div class="grid grid-cols-2 gap-6 sm:gap-12 w-full items-end">
+                
+                <!-- Lựa chọn 1: Lá thư -->
+                <div class="flex flex-col items-center group">
+                    <div onclick="goToScreen('4a')" class="cursor-pointer mb-4 transition-transform duration-200 group-hover:-translate-y-2">
+                        <svg class="pixel-art w-28 h-28 sm:w-36 sm:h-36 mx-auto" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="9" y="3" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="7" y="4" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="11" y="4" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="5" y="5" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="13" y="5" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="3" y="6" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="15" y="6" width="2" height="1" fill="#1E3A8A"/>
+                            <rect x="2" y="7" width="1" height="9" fill="#1E3A8A"/>
+                            <rect x="17" y="7" width="1" height="9" fill="#1E3A8A"/>
+                            <rect x="3" y="16" width="14" height="1" fill="#1E3A8A"/>
+
+                            <rect x="9" y="4" width="2" height="1" fill="#DBEAFE"/>
+                            <rect x="7" y="5" width="6" height="1" fill="#DBEAFE"/>
+                            <rect x="5" y="6" width="10" height="1" fill="#EFF6FF"/>
+                            <rect x="3" y="7" width="14" height="9" fill="#FFFFFF"/>
+
+                            <rect x="3" y="7" width="2" height="1" fill="#93C5FD"/>
+                            <rect x="15" y="7" width="2" height="1" fill="#93C5FD"/>
+                            <rect x="5" y="8" width="2" height="1" fill="#93C5FD"/>
+                            <rect x="13" y="8" width="2" height="1" fill="#93C5FD"/>
+                            <rect x="3" y="14" width="2" height="2" fill="#DBEAFE"/>
+                            <rect x="15" y="14" width="2" height="2" fill="#DBEAFE"/>
+                            <rect x="5" y="13" width="2" height="3" fill="#EFF6FF"/>
+                            <rect x="13" y="13" width="2" height="3" fill="#EFF6FF"/>
+
+                            <rect x="8" y="8" width="1" height="1" fill="#2563EB"/>
+                            <rect x="11" y="8" width="1" height="1" fill="#2563EB"/>
+                            <rect x="7" y="9" width="6" height="2" fill="#3B82F6"/>
+                            <rect x="8" y="11" width="4" height="1" fill="#2563EB"/>
+                            <rect x="9" y="12" width="2" height="1" fill="#1E3A8A"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-[#1E3A8A] mb-4">Gì đây ta?</p>
+                    <button onclick="goToScreen('4a')" class="btn-outline font-pixel-en text-xs sm:text-sm px-7 py-2 cursor-pointer">
+                        Open
+                    </button>
+                </div>
+
+                <!-- Lựa chọn 2: Viên kim cương kỷ niệm -->
+                <div class="flex flex-col items-center group">
+                    <div onclick="goToScreen('4b')" class="cursor-pointer mb-4 transition-transform duration-200 group-hover:-translate-y-2">
+                        <svg class="pixel-art w-28 h-28 sm:w-36 sm:h-36 mx-auto" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="3" y="2" width="1" height="3" fill="#1E3A8A" class="animate-sparkle"/>
+                            <rect x="2" y="3" width="3" height="1" fill="#1E3A8A" class="animate-sparkle"/>
+                            <rect x="3" y="3" width="1" height="1" fill="#60A5FA" class="animate-sparkle"/>
+
+                            <rect x="16" y="14" width="1" height="3" fill="#1E3A8A" class="animate-sparkle"/>
+                            <rect x="15" y="15" width="3" height="1" fill="#1E3A8A" class="animate-sparkle"/>
+                            <rect x="16" y="15" width="1" height="1" fill="#60A5FA" class="animate-sparkle"/>
+
+                            <rect x="6" y="5" width="8" height="1" fill="#1E3A8A"/>
+                            <rect x="5" y="6" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="14" y="6" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="4" y="7" width="1" height="2" fill="#1E3A8A"/>
+                            <rect x="15" y="7" width="1" height="2" fill="#1E3A8A"/>
+                            <rect x="5" y="9" width="1" height="2" fill="#1E3A8A"/>
+                            <rect x="14" y="9" width="1" height="2" fill="#1E3A8A"/>
+                            <rect x="6" y="11" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="13" y="11" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="7" y="12" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="12" y="12" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="8" y="13" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="11" y="13" width="1" height="1" fill="#1E3A8A"/>
+                            <rect x="9" y="14" width="2" height="1" fill="#1E3A8A"/>
+
+                            <rect x="6" y="6" width="8" height="1" fill="#93C5FD"/>
+                            <rect x="5" y="7" width="10" height="2" fill="#3B82F6"/>
+                            <rect x="6" y="7" width="2" height="2" fill="#FFFFFF"/>
+                            <rect x="9" y="7" width="2" height="1" fill="#DBEAFE"/>
+                            <rect x="6" y="9" width="8" height="2" fill="#2563EB"/>
+                            <rect x="8" y="9" width="4" height="2" fill="#60A5FA"/>
+                            <rect x="7" y="11" width="6" height="1" fill="#1D4ED8"/>
+                            <rect x="8" y="12" width="4" height="1" fill="#2563EB"/>
+                            <rect x="9" y="13" width="2" height="1" fill="#3B82F6"/>
+                        </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold text-[#1E3A8A] mb-4">Mở thử xem =))</p>
+                    <button onclick="goToScreen('4b')" class="btn-outline font-pixel-en text-xs sm:text-sm px-7 py-2 cursor-pointer">
+                        Open
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             MÀN HÌNH 4A: LÁ THƯ TỎ TÌNH (Khung trắng viền xanh navy)
+        ========================================================== -->
+        <section id="screen-4a" class="screen flex-col items-center w-full max-w-md px-2">
+            <div class="letter-paper w-full p-6 sm:p-8 flex flex-col justify-between">
+                <div class="letter-scroll max-h-[60vh] overflow-y-auto pr-1 text-left text-xs sm:text-[13px] leading-relaxed text-[#1E3A8A] space-y-4">
+                    <p class="font-bold text-sm flex items-center gap-1.5">
+                        <span>Halo Khỉi, người tui thương,</span>
+                        <span class="text-[#3B82F6]">💙</span>
+                    </p>
+
+                    <p>
+                        Mỗi ngày được trò chuyện và ở bên ông đều mang lại cho tui một cảm giác thật kỳ diệu. Ông làm cho thế giới của tui trở nên rạng rỡ hơn, biến cuộc sống của tui từ mất hy vọng về tình yêu rồi lại nhen nhóm tia hy vọng và đến những giây phút siêu hapii!!
+                    </p>
+
+                    <p>
+                        Tui thích cách ông chọc tui cười, thích ánh mắt ông nhìn tui và với tui, ông cũng chính là điều đặc biệt mà tui không ngờ sẽ có thể chinh phục được. Không dám hứa trước bất kì điều gì nhưng mà tui muốn sau này có chuyện gì xảy ra đi nữa, tui vẫn được ở bên cạnh, lắng nghe và đồng hành cùng ông. Hôm nay, ngày mai, và mãi về sau. (tất nhiên là muốn thui quyết định là ở ông T_T) <span class="text-[#3B82F6]">💙</span>
+                    </p>
+
+                    <div class="pt-2">
+                        <p class="font-bold">Tui đang chờ ông á, hì cố lên nhé</p>
+                        <p class="text-[#3B82F6] font-bold mt-1">Thương ông thật nhiều,</p>
+                        <p class="font-bold">Nhớ ông nhắmm</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-3 border-t border-[#DBEAFE] flex justify-center">
+                    <button onclick="goToScreen(3)" class="btn-outline font-pixel-en text-xs px-8 py-2 cursor-pointer">
+                        Back
+                    </button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             MÀN HÌNH 4B: KỶ NIỆM & POPUP LÁ THƯ KHI BẤM VÀO ẢNH
+        ========================================================== -->
+        <section id="screen-4b" class="screen flex-col items-center text-center w-full max-w-xl px-2">
+            
+            <!-- Hàng trên: 3 Trái tim pixel ở giữa & Nút Back góc phải -->
+            <div class="w-full flex items-center justify-between mb-6 px-2">
+                <div class="w-16 hidden sm:block"></div>
+
+                <!-- 3 Trái tim Pixel Art -->
+                <div class="flex items-center gap-3 mx-auto">
+                    <button onclick="spawnHeartBurst(event)" class="cursor-pointer transition-transform hover:scale-110" title="Thả tim">
+                        <svg class="pixel-art w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 13 12" fill="none">
+                            <path d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1Z" fill="#DBEAFE"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1ZM2 2V6H3V7H4V8H5V9H6V10H7V9H8V8H9V7H10V6H11V2H8V3H7V4H6V3H5V2H2Z" fill="#1E3A8A"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="spawnHeartBurst(event)" class="cursor-pointer transition-transform hover:scale-110" title="Thả tim">
+                        <svg class="pixel-art w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 13 12" fill="none">
+                            <path d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1Z" fill="#93C5FD"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1ZM2 2V6H3V7H4V8H5V9H6V10H7V9H8V8H9V7H10V6H11V2H8V3H7V4H6V3H5V2H2Z" fill="#FFFFFF"/>
+                        </svg>
+                    </button>
+
+                    <button onclick="spawnHeartBurst(event)" class="cursor-pointer transition-transform hover:scale-110" title="Thả tim">
+                        <svg class="pixel-art w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 13 12" fill="none">
+                            <path d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1Z" fill="#EFF6FF"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2 1H5V2H6V3H7V2H8V1H11V2H12V6H11V7H10V8H9V9H8V10H7V11H6V10H5V9H4V8H3V7H2V6H1V2H2V1ZM2 2V6H3V7H4V8H5V9H6V10H7V9H8V8H9V7H10V6H11V2H8V3H7V4H6V3H5V2H2Z" fill="#3B82F6"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <button onclick="goToScreen(3)" class="btn-outline font-pixel-en text-xs px-5 py-1.5 cursor-pointer">
+                    Back
+                </button>
+            </div>
+
+            <!-- Hàng 3 khung ảnh Polaroid cố định (Bấm vào để đọc thư nhỏ) -->
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full mb-5">
+                
+                <!-- Khung ảnh 1 -->
+                <div onclick="openNotePopup(0)" 
+                     class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
+                    <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
+                        <img src="anh1.jpg" 
+                             onerror="this.src='https://placehold.co/300x400/DBEAFE/1E3A8A?text=anh1.jpg'"
+                             alt="Kỷ niệm 1" 
+                             class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#1E3A8A]/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-1">
+                            <span class="text-white text-[10px] sm:text-xs font-bold bg-[#1E3A8A]/90 px-2.5 py-1 rounded-full">💌 Đọc thư</span>
+                        </div>
+                    </div>
+                    <span class="block text-[9px] sm:text-[11px] font-bold text-[#1E3A8A]/80 mt-1.5 font-pixel-en">#01</span>
+                </div>
+
+                <!-- Khung ảnh 2 -->
+                <div onclick="openNotePopup(1)" 
+                     class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
+                    <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
+                        <img src="anh2.jpg" 
+                             onerror="this.src='https://placehold.co/300x400/DBEAFE/1E3A8A?text=anh2.jpg'"
+                             alt="Kỷ niệm 2" 
+                             class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#1E3A8A]/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-1">
+                            <span class="text-white text-[10px] sm:text-xs font-bold bg-[#1E3A8A]/90 px-2.5 py-1 rounded-full">💌 Đọc thư</span>
+                        </div>
+                    </div>
+                    <span class="block text-[9px] sm:text-[11px] font-bold text-[#1E3A8A]/80 mt-1.5 font-pixel-en">#02</span>
+                </div>
+
+                <!-- Khung ảnh 3 -->
+                <div onclick="openNotePopup(2)" 
+                     class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
+                    <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
+                        <img src="anh3.jpg" 
+                             onerror="this.src='https://placehold.co/300x400/DBEAFE/1E3A8A?text=anh3.jpg'"
+                             alt="Kỷ niệm 3" 
+                             class="w-full h-full object-cover transition duration-300 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-[#1E3A8A]/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center p-1">
+                            <span class="text-white text-[10px] sm:text-xs font-bold bg-[#1E3A8A]/90 px-2.5 py-1 rounded-full">💌 Đọc thư</span>
+                        </div>
+                    </div>
+                    <span class="block text-[9px] sm:text-[11px] font-bold text-[#1E3A8A]/80 mt-1.5 font-pixel-en">#03</span>
+                </div>
+
+            </div>
+
+            <!-- Lời nhắn bên dưới ảnh -->
+            <p class="text-xs sm:text-sm leading-relaxed font-bold text-[#1E3A8A] max-w-md px-2">
+                Một chút ảnh thui hì &lt;3
+            </p>
+            <p class="text-[11px] text-[#3B82F6] mt-1.5 font-medium">
+                (Bấm vào từng tấm ảnh để mở lời nhắn bí mật nha!)
+            </p>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         POPUP LÁ THƯ NHỎ KHI BẤM VÀO TỪNG ẢNH
+    ========================================================== -->
+    <div id="noteModal" onclick="closeNotePopup()" 
+         class="fixed inset-0 bg-[#1E3A8A]/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div onclick="event.stopPropagation()" 
+             class="letter-paper w-full max-w-sm p-6 text-left animate-popup">
+            
+            <div class="flex items-center justify-between mb-3">
+                <span id="modalTag" class="font-pixel-en text-[11px] font-bold bg-[#DBEAFE] text-[#1E3A8A] border border-[#1E3A8A] px-3 py-0.5 rounded-full">
+                    #01
+                </span>
+                <span class="text-sm">💙</span>
+            </div>
+
+            <h3 id="modalTitle" class="font-bold text-sm sm:text-base text-[#1E3A8A] mb-2.5">
+                Tiêu đề kỷ niệm
+            </h3>
+
+            <p id="modalBody" class="text-xs sm:text-[13px] leading-relaxed text-[#1E3A8A]/90 whitespace-pre-line mb-5">
+                Nội dung lá thư nhỏ...
+            </p>
+
+            <div class="flex justify-center pt-2 border-t border-[#DBEAFE]">
+                <button onclick="closeNotePopup()" class="btn-outline font-pixel-en text-xs px-7 py-1.5 cursor-pointer">
+                    Đóng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer nhỏ gọn -->
+    <footer class="w-full text-center pb-2 z-20">
+        <p class="text-[11px] font-bold text-[#1E3A8A]/50 font-pixel-en">
+            MADE WITH 💙 BY THWYY
+        </p>
+    </footer>
+
+    <script>
+        // ========================================================
+        // 1. NỘI DUNG LÁ THƯ POPUP CHO 3 TẤM ẢNH (Bi sửa ở đây nhé!)
+        // ========================================================
+        const photoNotes = [
+            {
+                tag: "#01",
+                title: "Khoảnh khắc đầu tiên...",
+                body: "Tui giữ tấm này vì mỗi lần nhìn lại đều thấy vui ơi là vui. Không biết lúc chụp tấm này Khỉi đang nghĩ gì ta? 💙"
+            },
+            {
+                tag: "#02",
+                title: "Một ngày siêu hapii!",
+                body: "Cảm ơn ông vì đã luôn xuất hiện đúng lúc và làm cho mấy ngày bình thường của tui trở nên đáng nhớ hơn hẳn hihi."
+            },
+            {
+                tag: "#03",
+                title: "Nhắn nhủ nhỏ xíu...",
+                body: "Mong là tụi mình sẽ còn chụp chung với nhau thêm thật nhiều tấm #04, #05, #06... nữa nhé! Cố lên nha Khỉi <3"
+            }
+        ];
+
+        // ========================================================
+        // 2. ÂM THANH 8-BIT RETRO (Web Audio API)
+        // ========================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playRetroSound(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'square';
+
+                const now = audioCtx.currentTime;
+                if (type === 'click') {
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.06); // E5
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'pop') {
+                    osc.frequency.setValueAtTime(659.25, now); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.06); // G5
+                    osc.frequency.setValueAtTime(1046.5, now + 0.12); // C6
+                    gain.gain.setValueAtTime(0.045, now);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+            document.getElementById('soundText').textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
+            if (soundEnabled) playRetroSound('click');
+        }
+
+        // ========================================================
+        // 3. CHUYỂN MÀN HÌNH
+        // ========================================================
+        function goToScreen(target) {
+            playRetroSound('click');
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const nextScreen = document.getElementById('screen-' + target);
+            if (nextScreen) {
+                nextScreen.classList.add('active');
+            }
+        }
+
+        // ========================================================
+        // 4. MỞ / ĐÓNG POPUP LÁ THƯ KHI BẤM VÀO ẢNH
+        // ========================================================
+        function openNotePopup(index) {
+            playRetroSound('pop');
+            const note = photoNotes[index];
+            document.getElementById('modalTag').textContent = note.tag;
+            document.getElementById('modalTitle').textContent = note.title;
+            document.getElementById('modalBody').textContent = note.body;
+
+            const modal = document.getElementById('noteModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeNotePopup() {
+            playRetroSound('click');
+            const modal = document.getElementById('noteModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ========================================================
+        // 5. HIỆU ỨNG THẢ TIM BAY KHI BẤM VÀO 3 TRÁI TIM PIXEL
+        // ========================================================
+        function spawnHeartBurst(event) {
+            playRetroSound('pop');
+            const hearts = ['💙', '🤍', '✨', '🩵'];
+            for (let i = 0; i < 6; i++) {
+                const heart = document.createElement('span');
+                heart.className = 'floating-heart text-lg sm:text-xl';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                const offsetX = (Math.random() - 0.5) * 90;
+                heart.style.left = (event.clientX + offsetX) + 'px';
+                heart.style.top = (event.clientY - 10) + 'px';
+                heart.style.animationDuration = (1.8 + Math.random()) + 's';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 2800);
+            }
+        }
+    </script>
+</body>
+</html>
