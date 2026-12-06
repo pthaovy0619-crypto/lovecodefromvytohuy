@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>From thwyy~</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts hỗ trợ Pixel & Tiếng Việt mượt mà -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
@@ -38,7 +36,6 @@
             font-family: 'VT323', monospace;
         }
 
-        /* Hiệu ứng chuyển màn hình mượt mà */
         .screen {
             display: none;
             opacity: 0;
@@ -53,7 +50,6 @@
             transform: translateY(0) scale(1);
         }
 
-        /* Hiệu ứng lơ lửng cho icon pixel */
         @keyframes floatPixel {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-8px); }
@@ -72,7 +68,6 @@
             animation: pulseSparkle 1.8s ease-in-out infinite;
         }
 
-        /* Nút bấm phong cách retro pill giống ảnh mẫu */
         .btn-navy {
             background-color: var(--navy-primary);
             color: #FFFFFF;
@@ -113,7 +108,6 @@
             box-shadow: 0 1px 0 #93C5FD;
         }
 
-        /* Khung lá thư */
         .letter-paper {
             background-color: #FFFFFF;
             border: 2.5px solid var(--navy-primary);
@@ -121,7 +115,6 @@
             box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.12), 0 6px 0 #BFDBFE;
         }
 
-        /* Thanh cuộn tinh tế cho lá thư dài */
         .letter-scroll::-webkit-scrollbar {
             width: 6px;
         }
@@ -137,7 +130,6 @@
             background: #1E3A8A;
         }
 
-        /* Trái tim bay nền */
         @keyframes floatingHeart {
             0% {
                 transform: translateY(0) scale(0.8);
@@ -159,7 +151,6 @@
             animation: floatingHeart 2.8s ease-out forwards;
         }
 
-        /* Hiệu ứng bật popup lá thư */
         @keyframes popupZoomIn {
             from {
                 opacity: 0;
@@ -175,7 +166,6 @@
             animation: popupZoomIn 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         }
 
-        /* SVG crisp edges cho pixel art */
         svg.pixel-art {
             shape-rendering: crispEdges;
         }
@@ -183,7 +173,6 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between items-center relative p-4 sm:p-6">
 
-    <!-- Thanh điều khiển góc trên (Bật/tắt âm thanh 8-bit) -->
     <header class="w-full max-w-2xl flex justify-between items-center z-30 pt-1">
         <div class="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider text-[#1E3A8A]/70">
             <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3B82F6] animate-ping"></span>
@@ -198,12 +187,8 @@
         </button>
     </header>
 
-    <!-- Vùng chứa chính các màn hình -->
     <main class="w-full max-w-2xl flex-1 flex items-center justify-center my-auto py-4">
 
-        <!-- =========================================================
-             MÀN HÌNH 1: MỞ ĐẦU (Hành tinh xanh dương & trái tim)
-        ========================================================== -->
         <section id="screen-1" class="screen active flex-col items-center text-center w-full max-w-md px-4">
             <div class="relative mb-6 animate-float">
                 <svg class="pixel-art w-40 h-40 sm:w-48 sm:h-48 mx-auto drop-shadow-sm" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -268,9 +253,6 @@
         </section>
 
 
-        <!-- =========================================================
-             MÀN HÌNH 2: HÒM THƯ (Có thư mới!)
-        ========================================================== -->
         <section id="screen-2" class="screen flex-col items-center text-center w-full max-w-md px-4">
             <div class="relative mb-7 animate-float">
                 <svg class="pixel-art w-40 h-40 sm:w-48 sm:h-48 mx-auto" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -310,13 +292,9 @@
         </section>
 
 
-        <!-- =========================================================
-             MÀN HÌNH 3: CHỌN QUÀ (Phong bì thư & Viên kim cương)
-        ========================================================== -->
         <section id="screen-3" class="screen flex-col items-center text-center w-full max-w-lg px-2">
             <div class="grid grid-cols-2 gap-6 sm:gap-12 w-full items-end">
                 
-                <!-- Lựa chọn 1: Lá thư -->
                 <div class="flex flex-col items-center group">
                     <div onclick="goToScreen('4a')" class="cursor-pointer mb-4 transition-transform duration-200 group-hover:-translate-y-2">
                         <svg class="pixel-art w-28 h-28 sm:w-36 sm:h-36 mx-auto" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -358,7 +336,6 @@
                     </button>
                 </div>
 
-                <!-- Lựa chọn 2: Viên kim cương kỷ niệm -->
                 <div class="flex flex-col items-center group">
                     <div onclick="goToScreen('4b')" class="cursor-pointer mb-4 transition-transform duration-200 group-hover:-translate-y-2">
                         <svg class="pixel-art w-28 h-28 sm:w-36 sm:h-36 mx-auto" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -406,9 +383,6 @@
         </section>
 
 
-        <!-- =========================================================
-             MÀN HÌNH 4A: LÁ THƯ TỎ TÌNH (Khung trắng viền xanh navy)
-        ========================================================== -->
         <section id="screen-4a" class="screen flex-col items-center w-full max-w-md px-2">
             <div class="letter-paper w-full p-6 sm:p-8 flex flex-col justify-between">
                 <div class="letter-scroll max-h-[60vh] overflow-y-auto pr-1 text-left text-xs sm:text-[13px] leading-relaxed text-[#1E3A8A] space-y-4">
@@ -441,16 +415,11 @@
         </section>
 
 
-        <!-- =========================================================
-             MÀN HÌNH 4B: KỶ NIỆM & POPUP LÁ THƯ KHI BẤM VÀO ẢNH
-        ========================================================== -->
         <section id="screen-4b" class="screen flex-col items-center text-center w-full max-w-xl px-2">
             
-            <!-- Hàng trên: 3 Trái tim pixel ở giữa & Nút Back góc phải -->
             <div class="w-full flex items-center justify-between mb-6 px-2">
                 <div class="w-16 hidden sm:block"></div>
 
-                <!-- 3 Trái tim Pixel Art -->
                 <div class="flex items-center gap-3 mx-auto">
                     <button onclick="spawnHeartBurst(event)" class="cursor-pointer transition-transform hover:scale-110" title="Thả tim">
                         <svg class="pixel-art w-9 h-9 sm:w-11 sm:h-11" viewBox="0 0 13 12" fill="none">
@@ -479,10 +448,8 @@
                 </button>
             </div>
 
-            <!-- Hàng 3 khung ảnh Polaroid cố định (Bấm vào để đọc thư nhỏ) -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4 w-full mb-5">
                 
-                <!-- Khung ảnh 1 -->
                 <div onclick="openNotePopup(0)" 
                      class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
                     <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
@@ -497,7 +464,6 @@
                     <span class="block text-[9px] sm:text-[11px] font-bold text-[#1E3A8A]/80 mt-1.5 font-pixel-en">#01</span>
                 </div>
 
-                <!-- Khung ảnh 2 -->
                 <div onclick="openNotePopup(1)" 
                      class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
                     <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
@@ -512,7 +478,6 @@
                     <span class="block text-[9px] sm:text-[11px] font-bold text-[#1E3A8A]/80 mt-1.5 font-pixel-en">#02</span>
                 </div>
 
-                <!-- Khung ảnh 3 -->
                 <div onclick="openNotePopup(2)" 
                      class="bg-white p-1.5 sm:p-2.5 pb-4 sm:pb-6 rounded-xl border-2 border-[#1E3A8A] shadow-md cursor-pointer group relative overflow-hidden transition-transform hover:-translate-y-1.5">
                     <div class="aspect-[3/4] w-full rounded-lg overflow-hidden bg-[#DBEAFE] relative">
@@ -529,7 +494,6 @@
 
             </div>
 
-            <!-- Lời nhắn bên dưới ảnh -->
             <p class="text-xs sm:text-sm leading-relaxed font-bold text-[#1E3A8A] max-w-md px-2">
                 Một chút ảnh thui hì &lt;3
             </p>
@@ -540,9 +504,6 @@
 
     </main>
 
-    <!-- =========================================================
-         POPUP LÁ THƯ NHỎ KHI BẤM VÀO TỪNG ẢNH
-    ========================================================== -->
     <div id="noteModal" onclick="closeNotePopup()" 
          class="fixed inset-0 bg-[#1E3A8A]/40 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
         <div onclick="event.stopPropagation()" 
@@ -571,7 +532,6 @@
         </div>
     </div>
 
-    <!-- Footer nhỏ gọn -->
     <footer class="w-full text-center pb-2 z-20">
         <p class="text-[11px] font-bold text-[#1E3A8A]/50 font-pixel-en">
             MADE WITH 💙 BY THWYY
@@ -579,13 +539,10 @@
     </footer>
 
     <script>
-        // ========================================================
-        // 1. NỘI DUNG LÁ THƯ POPUP CHO 3 TẤM ẢNH (Bi sửa ở đây nhé!)
-        // ========================================================
         const photoNotes = [
             {
                 tag: "#01",
-                title: "Khoảnh khắc đầu tiên...",
+                title: "Ui nắm tay kìa",
                 body: "Tui giữ tấm này vì mỗi lần nhìn lại đều thấy vui ơi là vui. Không biết lúc chụp tấm này Khỉi đang nghĩ gì ta? 💙"
             },
             {
@@ -600,9 +557,6 @@
             }
         ];
 
-        // ========================================================
-        // 2. ÂM THANH 8-BIT RETRO (Web Audio API)
-        // ========================================================
         let soundEnabled = true;
         let audioCtx = null;
 
@@ -651,9 +605,6 @@
             if (soundEnabled) playRetroSound('click');
         }
 
-        // ========================================================
-        // 3. CHUYỂN MÀN HÌNH
-        // ========================================================
         function goToScreen(target) {
             playRetroSound('click');
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -663,9 +614,6 @@
             }
         }
 
-        // ========================================================
-        // 4. MỞ / ĐÓNG POPUP LÁ THƯ KHI BẤM VÀO ẢNH
-        // ========================================================
         function openNotePopup(index) {
             playRetroSound('pop');
             const note = photoNotes[index];
@@ -685,9 +633,6 @@
             modal.classList.remove('flex');
         }
 
-        // ========================================================
-        // 5. HIỆU ỨNG THẢ TIM BAY KHI BẤM VÀO 3 TRÁI TIM PIXEL
-        // ========================================================
         function spawnHeartBurst(event) {
             playRetroSound('pop');
             const hearts = ['💙', '🤍', '✨', '🩵'];
